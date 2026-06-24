@@ -45,9 +45,9 @@ os.makedirs(MODEL_NAME, exist_ok=True)
 
 print("loading train dataset...")
 train_transform = transforms.Compose([
-transforms.RandomCrop(32, padding=4),
+transforms.RandomCrop(32, padding=2),
 transforms.RandomHorizontalFlip(),
-transforms.RandomRotation(20),
+transforms.RandomRotation(5),
 transforms.ToTensor(),
 transforms.Normalize(
     (0.4914, 0.4822, 0.4465),
@@ -162,8 +162,8 @@ for epoch in range(epochs):
     print(f"Epoch {epoch+1}/{epochs} Finished, Loss: {total_loss:.4f}") 
     print(f"Min. Per item loss: {round(minLoss,4)}")
     print(f"Average Per Item Loss: {round((total_loss)/len(train_dataset), 6)}")
-    print(f"Time Elapsed: {round(timeTaken,2)} seconds. \n")
-    print(f"Approx. Time Remaining Estimate: {int(timeRemaining/60)}m {int(timeRemaining%60)}s")
+    print(f"Time Elapsed: {round(timeTaken,2)} seconds.")
+    print(f"Approx. Time Remaining Estimate: {int(timeRemaining/60)}m {int(timeRemaining%60)}s\n")
           # step the scedulers
     for scheduler in schedulers: 
         scheduler.step()
@@ -181,6 +181,7 @@ for epoch in range(epochs):
     # against the test dataset
     bestModel.append(accuracies.index(max(accuracies)))
     test_accuracy.append(util.validateModels(models, test_loader, device, accuracies.index(max(accuracies))))
+
     # only if we want the extra data do we test it against the training dataset. 
     if EXTRA_VALIDATION:
         print("Evaluating Committee against training dataset...")
@@ -188,12 +189,14 @@ for epoch in range(epochs):
    # finished epoches: Save models and validate
 util.saveCommittee(models, MODEL_NAME)
 accuracies = []
+
 # evaluate models indivudually to ensure the commitee is helping
 for i in range(0, len(models)):
     accuracy = util.validateModel(models[i], test_loader, device)
     print(f"model{i} accuracy: {accuracy*100}")
     accuracies.append(accuracy)
 print(f"{util.validateModels(models, test_loader, device, accuracies.index(max(accuracies)))*100}% accuracy overall")
+
 if EXTRA_VALIDATION:
     print(f"W/o access to test set: {util.validateModels(models,test_loader,device,max(set(bestModel),key=bestModel.count))*100}%")
 util.saveTrainingData(MODEL_NAME, training_accuracy, test_accuracy)
