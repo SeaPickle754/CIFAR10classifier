@@ -29,7 +29,7 @@ def validateModels(models, test_loader, device, preferModel):
             images = images.to(device)
             labels = labels.to(device)
 
-            logits = torch.zeros(images.size(0), 10, device=device)
+            logits = torch.zeros(images.size(0), 100, device=device)
 
             for model_ in models:
                 if models.index(model_) == preferModel:

@@ -58,7 +58,7 @@ train_dataset = dataset.HFDataset(
     DATASET,
     split="train",
     image_column="img",
-    label_column="label",
+    label_column="fine_label",
     transform=train_transform
 )
 print("Done.")
@@ -77,13 +77,13 @@ test_dataset = dataset.HFDataset(
     DATASET,
     split="test",
     image_column="img",
-    label_column="label",
+    label_column="fine_label",
     transform=test_transform,
 )
 print("Done.\n")
 
 
-categories = set(train_dataset.dataset["label"])
+categories = set(train_dataset.dataset["fine_label"])
 print(f"Detected {len(categories)} Categories.\n")
 
 # i think largely unnesasary

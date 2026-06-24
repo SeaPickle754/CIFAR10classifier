@@ -1,7 +1,5 @@
 import torch.nn as nn
 import torch.nn.functional as F
-import torch.nn as nn
-import torch.nn.functional as F
 
 class ResidualBlock(nn.Module):
     def __init__(self, channels):
@@ -15,7 +13,6 @@ class ResidualBlock(nn.Module):
 
     def forward(self, x):
         identity = x
-
         out = self.conv1(x)
         out = self.bn1(out)
         out = F.gelu(out)
@@ -82,9 +79,9 @@ class SimpleNN(nn.Module):
         self.classifier = nn.Sequential(
             nn.Flatten(),
             nn.Linear(256, 512),
-            nn.ReLU(),
+            nn.GELU(),
             nn.Dropout(0.5),
-            nn.Linear(512, 10)
+            nn.Linear(512, 100)
         )
 
     def forward(self, x):
