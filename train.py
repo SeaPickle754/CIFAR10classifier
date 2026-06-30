@@ -112,7 +112,7 @@ print("Creating Model...")
 loss_fn = nn.CrossEntropyLoss()
 
 # use varying learning rates
-learning_rates = [0.1, 0.05, 2e-3]
+learning_rates = [random.randint(90, 110)/1000 for i in range(0, NUM_MODELS)]
 
 # create the optimizer array for each model
 random.seed(time.time())
@@ -126,7 +126,7 @@ for seed in range(NUM_MODELS):
     torch.manual_seed(random.randint(0, 2**31))
     models.append(model.SimpleNN().to(device))
     
-    optimizers.append(torch.optim.SGD(models[seed].parameters(), lr=0.1, momentum = 0.9, weight_decay=5e-4))
+    optimizers.append(torch.optim.SGD(models[seed].parameters(), lr=learning_rates[seed], momentum = 0.9, weight_decay=5e-4))
     schedulers.append(torch.optim.lr_scheduler.CosineAnnealingLR(optimizers[-1], T_max=epochs))
 
 for epoch in range(epochs):
@@ -191,10 +191,10 @@ util.saveCommittee(models, MODEL_NAME)
 accuracies = []
 
 # evaluate models indivudually to ensure the commitee is helping
-for i in range(0, len(models)):
-    accuracy = util.validateModel(models[i], test_loader, device)
-    print(f"model{i} accuracy: {accuracy*100}")
-    accuracies.append(accuracy)
+#for i in range(0, len(models)):
+#    accuracy = util.validateModel(models[i], test_loader, device)
+#    print(f"model{i} accuracy: {accuracy*100}")
+#    accuracies.append(accuracy)
 print(f"{util.validateModels(models, test_loader, device, accuracies.index(max(accuracies)))*100}% accuracy overall")
 
 if EXTRA_VALIDATION:
